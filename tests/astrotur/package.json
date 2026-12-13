@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"test":"node model.cjs && node ui.cjs"},"devDependencies":{"jsdom":"31.2.0"}}

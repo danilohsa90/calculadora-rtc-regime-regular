@@ -1,0 +1,422 @@
+{
+  "period": "2026-12",
+  "source": {
+    "name": "Estrutura de contas sem valores",
+    "retrieved": "2026-12-13"
+  },
+  "reference": {},
+  "rows": [
+    {
+      "code": "3.1.01.01.0001",
+      "name": "Receita de fretamento",
+      "type": "revenue",
+      "group": "Fretamento",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.1.01.01.0002",
+      "name": "Receita de turismo",
+      "type": "revenue",
+      "group": "Turismo",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.1.01.01.0004",
+      "name": "Receita de pedágios",
+      "type": "revenue",
+      "group": "Pedágios",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0000",
+      "name": "Custos com pessoal (folha) — total informado",
+      "type": "subtotal",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0001",
+      "name": "Salários e proventos",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0002",
+      "name": "Adicional noturno",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0003",
+      "name": "Férias",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0005",
+      "name": "INSS",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0006",
+      "name": "FGTS",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0010",
+      "name": "Ticket alimentação",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0011",
+      "name": "Fardamento e uniformes",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0022",
+      "name": "Horas extras",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0023",
+      "name": "DSR de horas extras / ANP",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.01.0031",
+      "name": "Pró-labore",
+      "type": "cost",
+      "group": "Pessoal",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0001",
+      "name": "Óleo diesel",
+      "type": "cost",
+      "group": "Combustível",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0002",
+      "name": "Lubrificantes",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0003",
+      "name": "Peças e acessórios",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0004",
+      "name": "Pneus novos",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0005",
+      "name": "Pneus recapados",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0007",
+      "name": "Material de pintura",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0008",
+      "name": "Material de carroceria",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0009",
+      "name": "Material de limpeza da frota",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0010",
+      "name": "Serviços prestados PJ — operação",
+      "type": "cost",
+      "group": "Terceirização",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0013",
+      "name": "IPVA / seguro obrigatório",
+      "type": "cost",
+      "group": "Outros custos",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0016",
+      "name": "Locação de veículos de terceiros",
+      "type": "cost",
+      "group": "Locação e leasing",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0018",
+      "name": "Material elétrico",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0020",
+      "name": "Seguro de veículos",
+      "type": "cost",
+      "group": "Seguros",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0021",
+      "name": "Manutenção e reparo",
+      "type": "cost",
+      "group": "Manutenção e frota",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.01.02.0023",
+      "name": "Pedágio — despesa",
+      "type": "cost",
+      "group": "Pedágios",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0005",
+      "name": "Limpeza e conservação predial",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0007",
+      "name": "Telefone",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0008",
+      "name": "Energia elétrica",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0009",
+      "name": "Água e esgoto",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0012",
+      "name": "Propaganda e publicidade",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0023",
+      "name": "Honorários advocatícios",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0024",
+      "name": "Honorários contábeis",
+      "type": "cost",
+      "group": "Administrativo",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0028",
+      "name": "Aluguéis",
+      "type": "cost",
+      "group": "Locação e leasing",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0029",
+      "name": "Serviços PJ — administrativo",
+      "type": "cost",
+      "group": "Terceirização",
+      "sourceCredit": true,
+      "review": "normal",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.02.0030",
+      "name": "Serviços prestados pessoa física",
+      "type": "cost",
+      "group": "Terceirização",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.03.0002",
+      "name": "Despesas com leasing",
+      "type": "cost",
+      "group": "Locação e leasing",
+      "sourceCredit": true,
+      "review": "special",
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.03.0006",
+      "name": "Juros passivos",
+      "type": "cost",
+      "group": "Financeiro",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.03.03.0007",
+      "name": "Despesas bancárias",
+      "type": "cost",
+      "group": "Financeiro",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    },
+    {
+      "code": "3.4.05.01.0001",
+      "name": "Depreciação",
+      "type": "cost",
+      "group": "Depreciação",
+      "sourceCredit": false,
+      "amount": "0.0000",
+      "cell": "Modelo"
+    }
+  ]
+}

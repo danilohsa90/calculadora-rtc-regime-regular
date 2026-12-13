@@ -1,7 +1,6 @@
 # Publicar o motor da Receita no Render
 
-Esta configuração hospeda a API do projeto oficial. Não inclui a interface
-gerencial da Astrotur, os dados da planilha ou autenticação de usuários.
+Esta configuração hospeda a API do projeto oficial e a interface gerencial Astrotur em `/api/astrotur.html`. Os dados financeiros reais não estão no repositório público. Não há autenticação ou banco financeiro compartilhado: o usuário escolheu começar com dados no navegador e exportação de arquivos. Veja `ASTROTUR-SISTEMA.md`.
 
 ## Pelo painel
 
@@ -38,8 +37,7 @@ Para validar o projeto antes de uso operacional, gere o banco conforme o README
 e execute `./mvnw clean test` em ambiente com Java 25.
 
 A API original permite acesso sem login. Não envie certificados, senhas ou dados
-financeiros internos para este repositório público. Antes de conectar a interface
-interna da Astrotur, implemente o controle de acesso apropriado.
+financeiros internos para este repositório público. A interface gerencial usa importação local e não recebe a DRE no servidor. Se houver necessidade de dados compartilhados, implemente autenticação e armazenamento adequados antes de adicioná-los.
 
 O plano gratuito tem limites e pode suspender serviços ociosos. Não é uma
 garantia de disponibilidade para a operação fiscal da empresa.
