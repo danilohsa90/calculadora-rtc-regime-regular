@@ -1,10 +1,9 @@
-FROM eclipse-temurin:25-jdk AS build
+FROM maven:3-eclipse-temurin-25-noble AS build
 WORKDIR /build
 COPY . .
-RUN chmod +x mvnw \
-    && mkdir -p calculadora/db \
-    && ./mvnw --batch-mode --no-transfer-progress flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf \
-    && ./mvnw --batch-mode --no-transfer-progress clean package -DskipTests
+RUN mkdir -p calculadora/db \
+    && mvn --batch-mode --no-transfer-progress flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf \
+    && mvn --batch-mode --no-transfer-progress clean package -DskipTests
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app

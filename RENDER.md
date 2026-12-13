@@ -21,7 +21,7 @@ Como alternativa, **New > Blueprint** pode ler o arquivo `render.yaml`.
 
 ## O que a configuração faz
 
-- Compila com Java 25 e usa o Maven Wrapper do próprio projeto.
+- Compila com Java 25 e Maven já instalado na imagem oficial `maven:3-eclipse-temurin-25-noble`, sem depender do JAR de bootstrap do Maven Wrapper.
 - Gera o SQLite a partir das migrações oficiais antes de empacotar.
 - Copia o banco para a imagem; o perfil `offline` o consulta em modo somente leitura.
 - Executa como usuário sem privilégios e escuta na variável `PORT` do Render.
@@ -31,9 +31,9 @@ Como alternativa, **New > Blueprint** pode ler o arquivo `render.yaml`.
 
 ## Limites e verificação
 
-A configuração foi revisada contra o código do repositório. A construção e a
+A configuração foi revisada contra o código do repositório e a disponibilidade da imagem Maven para Linux amd64 foi confirmada no Docker Hub. A construção e a
 inicialização precisam ser confirmadas nos logs do Render; não houve execução
-local da imagem nesta preparação. O Dockerfile pula testes durante o deploy.
+local da imagem nesta preparação. O Dockerfile pula testes durante o deploy. A primeira tentativa no Render falhou por ausência de `MavenWrapperMain`; esta versão usa `mvn` diretamente para eliminar essa dependência.
 Para validar o projeto antes de uso operacional, gere o banco conforme o README
 e execute `./mvnw clean test` em ambiente com Java 25.
 
