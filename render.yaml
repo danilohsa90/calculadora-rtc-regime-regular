@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: astrotur-rtc-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/calculadora/dados-abertos/versao
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: offline
