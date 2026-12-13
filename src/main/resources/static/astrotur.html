@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrotur · Simulador de tributos</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#2c2c2c;background:#f4f5f7;line-height:1.5}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-top:5px solid #e30613;padding:24px max(20px,calc((100vw - 1060px)/2))}header strong{font-size:25px;letter-spacing:1px}header span{display:block;color:#606875;font-size:14px}main{max-width:1100px;margin:auto;padding:28px 20px}h1{font-size:clamp(25px,5vw,36px);line-height:1.2;margin:12px 0}h2{font-size:20px;margin:0 0 18px}p{margin:10px 0 20px}.muted,small{color:#626b77}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}.card{background:white;padding:26px;border:1px solid #e2e5e9;border-radius:16px;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:14px;font-weight:650}input,select,button{font:inherit}input,select{display:block;width:100%;padding:11px;border:1px solid #aab1bc;border-radius:8px;margin-top:6px;background:white;color:#2c2c2c}input:focus,select:focus{outline:3px solid #ffd5d9;border-color:#e30613}small{display:block;font-size:12px;margin-top:5px;font-weight:400}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:8px}button{background:#e30613;border:0;border-radius:8px;color:white;font-weight:700;padding:13px 18px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}a{color:#a6000b}#status{font-size:13px}.notice{border-left:4px solid #e30613;background:#fff1f2;padding:13px;font-size:14px;margin:16px 0}#message{white-space:pre-wrap;overflow-wrap:anywhere}#message.error{color:#a6000b}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #eee;padding:12px 0}dt{color:#626b77}dd{font-size:19px;font-weight:700;margin:0}pre{max-height:330px;overflow:auto;background:#f4f5f7;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}details{margin-top:16px}summary{cursor:pointer;font-weight:650}#memory{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer{font-size:12px;color:#626b77;margin:14px 0 28px}[hidden]{display:none!important}@media(max-width:760px){.layout,.grid{grid-template-columns:1fr}.card{padding:20px}main{padding:20px 14px}}
+</style>
+<header><strong>ASTROTUR<span>Simulador de tributos · Regime regular</span></strong></header>
+<main>
+<div id="status" role="status">Conferindo conexão com o motor da Receita…</div>
+<h1>Calcule os tributos de uma operação.</h1>
+<p class="muted">Informe a base e o enquadramento do serviço. O cálculo é feito pela sua instalação do motor da Receita Federal.</p>
+<div class="layout"><section class="card">
+<h2>Dados da simulação</h2>
+<form id="form">
+<div class="grid">
+<label>Data da operação<input id="date" type="date" min="2026-01-01" required></label>
+<label>Base de cálculo (R$)<input id="base" type="number" min="0.01" max="9999999999999.99" step="0.01" placeholder="1000,00" required><small>Informe a base já apurada, após as exclusões aplicáveis. Não é necessariamente o total da nota.</small></label>
+<label>UF da operação<select id="uf" required><option value="">Selecione</option></select></label>
+<label>Município da operação<select id="city" required disabled><option value="">Escolha primeiro a UF</option></select><small>O local tributário deve ser confirmado pela equipe fiscal.</small></label>
+<label>NBS do serviço<input id="nbs" list="nbsOptions" pattern="[0-9]{9}" maxlength="9" placeholder="Selecione ou digite" required><datalist id="nbsOptions"><option value="104011510">Fretamento contínuo, local</option><option value="104021310">Fretamento contínuo, nacional, exceto local</option></datalist><small>As opções reproduzem nomes da tabela. Confirme qual corresponde à operação.</small></label>
+<label>CST<input id="cst" pattern="[0-9]{3}" maxlength="3" inputmode="numeric" placeholder="Ex.: 000" required><small>Informe o código confirmado pela contabilidade.</small></label>
+<label>Classificação tributária<input id="class" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="Ex.: 000001" required><small>cClassTrib. Os exemplos não definem o enquadramento da Astrotur.</small></label>
+</div>
+<fieldset id="rates" hidden disabled><legend>Alíquotas nominais para simulação (%)</legend><small>Para operações a partir de 2027, esta versão do motor exige alíquotas informadas pelo usuário. Confirme os percentuais aplicáveis; a tela não os atualiza automaticamente.</small><div class="grid">
+<label>CBS<input id="cbs" type="number" min="0" max="100" step="0.0001" required></label>
+<label>IBS estadual<input id="ibsUF" type="number" min="0" max="100" step="0.0001" required></label>
+<label>IBS municipal<input id="ibsMun" type="number" min="0" max="100" step="0.0001" required></label>
+</div></fieldset>
+<p><button id="calculate" type="submit">Calcular com o motor da Receita</button></p>
+</form>
+<small>Simulação de uma operação, sem emissão de nota fiscal. Não calcula créditos das despesas, apuração mensal ou reajuste contratual.</small>
+</section><section>
+<div class="card" aria-live="polite"><h2>Resultado</h2>
+<p id="message">Preencha os dados e clique em calcular.</p>
+<div id="results" hidden>
+<div id="warning" class="notice" hidden></div>
+<dl><div><dt>Base enviada</dt><dd id="outBase"></dd></div><div><dt>CBS</dt><dd id="outCBS"></dd></div><div><dt>IBS estadual</dt><dd id="outUF"></dd></div><div><dt>IBS municipal</dt><dd id="outMun"></dd></div><div><dt>Total CBS + IBS</dt><dd id="outTotal"></dd></div></dl>
+<small>Tributos desta operação. Não representam o aumento de preço necessário para preservar a margem.</small>
+<details><summary>Memória de cálculo do motor</summary><div id="memory"></div></details>
+<details><summary>Resposta completa</summary><pre id="raw"></pre></details>
+</div></div>
+<div class="card"><h2>Sobre esta conexão</h2><p>Interface da Astrotur conectada ao código aberto da Receita. O enquadramento e a base dependem das informações fornecidas.</p><a href="swagger-ui.html">Abrir documentação técnica</a><p><small>O serviço gratuito pode demorar para responder após um período sem uso. Aguarde a mensagem da tela.</small></p></div>
+</section></div>
+<footer>ASTROTUR, desde 1991 fazendo parte do seu destino…<br>Esta tela pública não inclui o faturamento nem as despesas da empresa. Os campos não são salvos por esta interface.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+const api=new URL('calculadora/',location.href);
+let revision=0,cityRequest=0;
+function clearResult(){revision++;$('results').hidden=true;$('message').textContent='Dados alterados. Calcule para atualizar o resultado.';$('message').className='';}
+async function request(path,options={}){
+ const response=await fetch(new URL(path,api),{...options,signal:AbortSignal.timeout(90000)});
+ const text=await response.text();let body;
+ try{body=JSON.parse(text);}catch{throw Error('O serviço retornou uma resposta inesperada. Tente novamente em instantes.');}
+ if(!response.ok){const details=[body.detail||body.title||'Não foi possível calcular.',...(body.errors||body.erros||[]).map(x=>x.detail||x.message||JSON.stringify(x))];throw Error(details.join('\n'));}
+ return {body,response};
+}
+function setRates(){const future=$('date').value>='2027-01-01';$('rates').hidden=!future;$('rates').disabled=!future;}
+for(const uf of ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'])$('uf').add(new Option(uf,uf));
+$('date').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Recife'}).format(new Date());setRates();
+$('form').addEventListener('input',()=>{setRates();clearResult();});
+$('uf').addEventListener('change',async()=>{
+ clearResult();const token=++cityRequest;$('city').replaceChildren(new Option('Carregando municípios…',''));$('city').disabled=true;
+ if(!$('uf').value){$('city').replaceChildren(new Option('Escolha primeiro a UF',''));return;}
+ try{const {body}=await request('dados-abertos/ufs/municipios?siglaUf='+encodeURIComponent($('uf').value));if(token!==cityRequest)return;if(!Array.isArray(body))throw Error('Lista de municípios indisponível.');$('city').replaceChildren(new Option('Selecione',''));for(const city of body)$('city').add(new Option(city.nome,String(city.codigo)));$('city').disabled=false;}
+ catch(e){if(token!==cityRequest)return;$('city').replaceChildren(new Option('Selecione novamente a UF para tentar',''));$('message').textContent=e.message;$('message').className='error';}
+});
+$('form').addEventListener('submit',async event=>{
+ event.preventDefault();if(!$('form').reportValidity())return;
+ const submittedRevision=revision;
+ const item={numero:1,nbs:$('nbs').value,cst:$('cst').value,cClassTrib:$('class').value,baseCalculo:Number($('base').value)};
+ if(!$('rates').disabled)item.aliquotasNominais={cbs:Number($('cbs').value),ibsEstadual:Number($('ibsUF').value),ibsMunicipal:Number($('ibsMun').value)};
+ const operation={id:'astrotur-'+crypto.randomUUID(),versao:'1.0.0',dhFatoGerador:$('date').value+'T12:00:00-03:00',uf:$('uf').value,municipio:Number($('city').value),itens:[item]};
+ $('calculate').disabled=true;$('results').hidden=true;$('message').className='';$('message').textContent='Consultando o motor da Receita. A primeira consulta pode demorar…';
+ try{
+  const {body,response}=await request('regime-geral',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(operation)});
+  if(submittedRevision!==revision){$('message').textContent='Os dados mudaram durante a consulta. Calcule novamente.';return;}
+  const tax=body.objetos?.[0]?.tribCalc?.IBSCBS;
+  const values=tax?.gIBSCBS;
+  $('raw').textContent=JSON.stringify(body,null,2);
+  if(!values){$('results').hidden=false;$('message').textContent='O motor respondeu com um tratamento sem o grupo padrão de CBS/IBS. Consulte a resposta completa; nenhum total foi presumido.';for(const id of ['outBase','outCBS','outUF','outMun','outTotal'])$(id).textContent='—';$('memory').textContent=JSON.stringify(tax?.memoriaCalculo??{},null,2);$('warning').hidden=false;$('warning').textContent='Resultado requer conferência da equipe fiscal.';return;}
+  const cbs=Number(values.gCBS?.vCBS),uf=Number(values.gIBSUF?.vIBSUF),mun=Number(values.gIBSMun?.vIBSMun);
+  if(![cbs,uf,mun].every(Number.isFinite))throw Error('O motor não retornou todos os valores esperados. Confira o enquadramento pela documentação técnica.');
+  $('outBase').textContent=money(Number(values.vBC));$('outCBS').textContent=money(cbs);$('outUF').textContent=money(uf);$('outMun').textContent=money(mun);$('outTotal').textContent=money(cbs+uf+mun);
+  $('memory').textContent=Object.entries(tax.memoriaCalculo||{}).map(([name,text])=>name+': '+(typeof text==='string'?text:JSON.stringify(text))).join('\n\n')||'Memória não informada pelo motor.';
+  const simulated=body.objetos.some(x=>x.calculoSimulado)||response.headers.has('x-warning-dados-simulados');
+  $('warning').hidden=!simulated;$('warning').textContent='Simulação: o motor sinalizou dados simulados ou alíquotas informadas pelo usuário. O resultado não comprova o enquadramento nem substitui a apuração fiscal.';
+  $('message').textContent='Cálculo retornado pelo motor da Receita.';$('results').hidden=false;
+ }catch(e){if(submittedRevision===revision){$('message').className='error';$('message').textContent=e.name==='TimeoutError'?'O serviço demorou para responder. Aguarde um pouco e tente novamente.':e.message;}}
+ finally{$('calculate').disabled=false;}
+});
+request('dados-abertos/versao').then(({body})=>{$('status').textContent='Conectado · motor '+body.versaoApp+' · banco '+body.versaoDb+' · base de '+body.dataVersaoDb;}).catch(()=>{$('status').textContent='Serviço indisponível ou iniciando. Tente calcular novamente em instantes.';});
+</script>
+</html>
